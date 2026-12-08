@@ -1,0 +1,74 @@
+STextGrad (NAACL-27)
+Copyright (c) 2026 NEC Corporation
+
+Unless stated otherwise below, the source code in this directory (including
+stable_textgrad/, experiment_py/, evaluation/, bash_scripts/, jupyter_files/ and
+the top-level Python modules) is licensed under the PolyForm Noncommercial
+License 1.0.0 (see LICENSE), and the documentation and other non-code content
+(README.md, docs/, optimized_prompts/) under the Creative Commons
+Attribution-NonCommercial 4.0 International License (see LICENSE-DOCS).
+
+Patents
+=======
+STextGrad is the subject of a pending patent application by NEC Corporation.
+Commercial use requires a separate license from NEC Corporation.
+
+Third-party components
+======================
+
+TextGrad (frameworks/textgrad/, not included)
+---------------------------------------------
+TextGrad, https://github.com/zou-group/textgrad (commit 75e912e), is not
+included: it is cloned separately (frameworks/textgrad/) or installed by pip as
+a dependency of pyproject.toml, and used unmodified (see README.md). It is
+distributed under the MIT License reproduced below. The PolyForm Noncommercial
+License does not apply to it.
+
+Portions of stable_textgrad/ derived from TextGrad
+--------------------------------------------------
+stable_textgrad/ extends TextGrad by subclassing and wrapping it. Some of its
+files contain code copied from TextGrad (Copyright (c) 2024 Zou Group), in
+particular stable_textgrad/engine/ (engine constructors and request methods,
+get_engine), stable_textgrad/config.py, stable_textgrad/loss.py,
+stable_textgrad/model.py, stable_textgrad/optimizer/optimizer.py,
+stable_textgrad/autograd/ (LLMCall subclasses and the aggregate operations) and
+stable_textgrad/tasks/__init__.py. The TextGrad code in these files remains
+under the MIT License reproduced below, and anyone may use that code under it.
+NEC Corporation's own contributions to these files are copyrighted by NEC
+Corporation and licensed under the PolyForm Noncommercial License 1.0.0.
+
+DSPy (frameworks/dspy/, not included)
+-------------------------------------
+DSPy, https://github.com/stanfordnlp/dspy, is cloned separately (see README.md)
+and is distributed under its own MIT License.
+
+Datasets (datasets/, not included)
+----------------------------------
+The datasets used by the experiments (Med-EASi, MIMIC-CXR, MIMIC-III and
+others) are not part of this repository and are subject to the terms of their
+respective providers.
+
+MIT License of TextGrad
+=======================
+
+MIT License
+
+Copyright (c) 2024 Zou Group
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

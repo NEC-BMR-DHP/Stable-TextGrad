@@ -1,0 +1,10 @@
+# https://editorconfig.org - honoured out of the box by JetBrains IDEs and by
+# VS Code with the EditorConfig extension.
+root = true
+
+# Shell scripts are executed by bash on Linux, which does not accept CRLF line
+# endings ("$'\r': command not found", "syntax error near unexpected token").
+# Always save them with LF, also when editing on Windows.
+[*.sh]
+end_of_line = lf
+

@@ -1,0 +1,27 @@
+nltk==3.9.4
+rouge_score==0.1.2
+vllm==0.23.0
+# Pin the upstream snapshot with GEPA 0.1.1; MIPROv2 requires the optuna extra.
+dspy[optuna] @ git+https://github.com/stanfordnlp/dspy.git@73b835d6c03d43e14562854cf4b6a97366a315ed
+# evaluation/evaluation.py (final evaluation without TextGrad / DSPy)
+openai>=1.0
+boto3  # --provider bedrock only (Converse API)
+python-dotenv
+pandas
+tqdm
+# Metrics of the final evaluation (evaluation/eval_metrics.py): BLEU / ROUGE / SARI / BERTScore with
+# Hugging Face evaluate (its modules are downloaded from the Hub at the first use); nltk / rouge_score
+# above give average_nltk and rouge.
+evaluate>=0.4.0
+sacrebleu   # needed by evaluate's sari
+sacremoses  # needed by evaluate's sari
+# Model-based metrics. Their torch / transformers are resolved together with vllm above (which pins
+# them) in the same pip run: a package needing other versions makes pip stop before installing anything.
+# The models are downloaded from the Hugging Face Hub at the first use (BERTScore: roberta-large /
+# distilbert-base-uncased; CheXbert / RadGraph: StanfordAIMI checkpoints). If torch>=2.6 refuses a
+# checkpoint ("weights_only"), set TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 for these trusted checkpoints.
+bert-score>=0.3.10  # BERTScore through evaluate's bertscore (every dataset)
+# f1chexbert / radgraph (and evaluate's sari above) are also used by --metric new of the experiments
+# (experiment_py/metrics_common.py); they are only imported when that metric is selected.
+f1chexbert          # F1-CheXbert (mimic-cxr)
+radgraph            # F1-RadGraph (mimic-cxr / mimic-iii): F1RadGraph(reward_level="all", model_type="radgraph")

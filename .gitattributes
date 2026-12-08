@@ -1,0 +1,6 @@
+# Shell scripts are executed by bash on Linux, which does not accept CRLF line
+# endings ("$'\r': command not found", "syntax error near unexpected token").
+# Always check them out with LF on every platform. This overrides
+# core.autocrlf=true on Windows, which would otherwise convert them to CRLF.
+*.sh text eol=lf
+

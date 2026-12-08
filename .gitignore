@@ -1,0 +1,39 @@
+.env
+
+datasets/
+
+experiment_results/
+textgrad_experiment_results/
+
+# Final evaluations (evaluation/evaluation.py): copies of the run logs + the
+# generated test responses, i.e. dataset texts (MIMIC) as well
+evaluation_res/
+# The former locations of the results (evaluation_app/results/, and before that
+# evaluation/results/): a clone whose results have not been moved to
+# evaluation_res/ yet keeps them ignored
+evaluation_app/results/
+evaluation/results/
+
+# Run logs and framework on-disk caches, written to <cwd>/logs/ (e.g.
+# cache_textgrad*/ and cache_dspy*/, incl. the *_smoke variants used by the
+# smoke tests)
+logs/
+
+# Result tables exported for/by the analysis notebooks
+jupyter_files/**/*.csv
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Build metadata of `pip install -e .` (pyproject.toml)
+*.egg-info/
+build/
+
+# Local framework checkouts
+/frameworks/
+
+# VS Code editor settings
+.vscode/
+*.code-workspace
+

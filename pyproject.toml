@@ -1,0 +1,36 @@
+# Installs the stable_textgrad package (STextGrad); see "Use as a Package" in README.md. The "experiments" and
+# "model-metrics" extras add what the TextGrad experiment scripts need; the DSPy baselines and the vLLM pin need
+# the full environment of "Installation" in README.md.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stable-textgrad"
+version = "0.1.0"
+description = "Stable TextGrad (STextGrad): TextGrad with textual gradient magnitudes and batch gradient accumulation"
+requires-python = ">=3.10"
+license = "PolyForm-Noncommercial-1.0.0 AND MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    # The same TextGrad commit as frameworks/textgrad of the experiments; used unmodified.
+    "textgrad @ git+https://github.com/zou-group/textgrad.git@75e912e210864b61999781778cdf756d4468120f",
+    "diskcache",
+    "litellm",
+    "numpy",
+    "openai",
+    "tenacity",
+]
+
+[project.optional-dependencies]
+bedrock = ["boto3", "langchain-aws", "python-dotenv"]
+# The TextGrad runners in experiment_py/ and evaluation/evaluation.py with the lexical metrics, plus Med-EASi's
+# SARI; also the NAACL task loaders of stable_textgrad.tasks. Pins as in requirements.txt, so the scores match.
+experiments = ["nltk==3.9.4", "rouge_score==0.1.2", "evaluate>=0.4.0", "sacrebleu", "sacremoses"]
+# Model-based metrics on top of "experiments" (BERTScore, F1-RadGraph, F1-CheXbert); they install torch.
+# radgraph 0.1.18 calls the tokenizer's encode_plus, which transformers 5 removed.
+model-metrics = ["bert-score>=0.3.10", "f1chexbert", "radgraph", "transformers<5"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["stable_textgrad*"]
